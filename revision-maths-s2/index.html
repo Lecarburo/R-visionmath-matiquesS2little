@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Révisions Maths S2 - Fractions rationnelles</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#accueil" aria-label="Retour à l'accueil">
+        <span class="brand-mark">S2</span>
+        <span>Révision Maths</span>
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="#methode">Méthode</a>
+        <a href="#fiches">Fiches</a>
+        <a href="#entrainement">Exercices</a>
+        <a href="#quiz">Quiz</a>
+      </nav>
+      <div class="progress-pill" aria-label="Progression">
+        <span id="progressText">0%</span>
+        <span class="progress-track"><span id="progressBar"></span></span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="accueil">
+        <div class="hero-copy">
+          <p class="eyebrow">Contrôle de mardi - plan express</p>
+          <h1>Polynômes, division euclidienne et éléments simples.</h1>
+          <p class="lead">
+            Un parcours court pour revoir ce qui tombe souvent: factoriser,
+            réduire une fraction rationnelle, reconnaître les pôles et calculer
+            les coefficients sans se perdre.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-action" href="#methode">Commencer</a>
+            <a class="secondary-action" href="#quiz">Faire le quiz</a>
+          </div>
+        </div>
+        <aside class="hero-board" aria-label="Résumé de révision">
+          <div class="formula-card">
+            <span class="tag">À retenir</span>
+            <p>Si deg A ≥ deg B, commence par la division:</p>
+            <strong>A(x) = B(x)Q(x) + R(x)</strong>
+            <span>puis F(x) = Q(x) + R(x)/B(x)</span>
+          </div>
+          <img src="assets/course-pages/page-115.png" alt="Résumé du cours sur la décomposition en éléments simples" />
+        </aside>
+      </section>
+
+      <section class="section band" id="methode">
+        <div class="section-heading">
+          <p class="eyebrow">Méthode en 5 décisions</p>
+          <h2>Le chemin à suivre à chaque exercice</h2>
+        </div>
+        <div class="method-grid">
+          <article class="step-card" data-progress-item>
+            <span class="step-number">1</span>
+            <h3>Comparer les degrés</h3>
+            <p>Si le numérateur est de degré supérieur ou égal au dénominateur, faire la division euclidienne.</p>
+            <button class="mini-check" type="button">Marquer vu</button>
+          </article>
+          <article class="step-card" data-progress-item>
+            <span class="step-number">2</span>
+            <h3>Factoriser le dénominateur</h3>
+            <p>Utilise les racines évidentes, la division polynomiale ou le discriminant Δ = b² - 4ac.</p>
+            <button class="mini-check" type="button">Marquer vu</button>
+          </article>
+          <article class="step-card" data-progress-item>
+            <span class="step-number">3</span>
+            <h3>Identifier le type de pôle</h3>
+            <p>Simple: (x - p). Double: (x - p)². Second espèce: ax² + bx + c avec Δ &lt; 0.</p>
+            <button class="mini-check" type="button">Marquer vu</button>
+          </article>
+          <article class="step-card" data-progress-item>
+            <span class="step-number">4</span>
+            <h3>Écrire la forme attendue</h3>
+            <p>Exemple: a/(x+1) + b/(x-2), ou (ax+b)/(x²+x+1) pour un facteur irréductible.</p>
+            <button class="mini-check" type="button">Marquer vu</button>
+          </article>
+          <article class="step-card" data-progress-item>
+            <span class="step-number">5</span>
+            <h3>Calculer les coefficients</h3>
+            <p>Résidus pour pôles simples, limite en +∞, puis une valeur particulière comme x = 0.</p>
+            <button class="mini-check" type="button">Marquer vu</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="fiches">
+        <div class="section-heading split">
+          <div>
+            <p class="eyebrow">Fiches rapides</p>
+            <h2>Les cas du cours simplifié</h2>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Choix de fiche">
+            <button class="tab active" type="button" data-tab="simples">Pôles simples</button>
+            <button class="tab" type="button" data-tab="doubles">Pôles doubles</button>
+            <button class="tab" type="button" data-tab="secondes">2nde espèce</button>
+          </div>
+        </div>
+
+        <div class="lesson-layout">
+          <article class="lesson-panel active" id="simples" data-panel>
+            <h3>Pôles uniquement du premier ordre</h3>
+            <p>Quand B(x) = (x - p1)(x - p2)... avec des pi tous différents:</p>
+            <div class="math-line">F(x) = α1/(x - p1) + α2/(x - p2) + ... + αn/(x - pn)</div>
+            <p>Pour un pôle p, le résidu se calcule directement:</p>
+            <div class="math-line">α = [(x - p)F(x)] pour x = p</div>
+            <ol class="clean-list">
+              <li>Tu caches le facteur (x - p).</li>
+              <li>Tu remplaces x par p dans ce qui reste.</li>
+              <li>Tu recommences pour chaque pôle.</li>
+            </ol>
+          </article>
+
+          <article class="lesson-panel" id="doubles" data-panel>
+            <h3>Pôle du deuxième ordre</h3>
+            <p>Quand un facteur est répété, il faut deux termes:</p>
+            <div class="math-line">F(x) = a/(x - p) + b/(x - p)² + reste</div>
+            <p>Le coefficient du pôle simple voisin se calcule comme avant. Pour les autres, le cours utilise souvent:</p>
+            <ol class="clean-list">
+              <li>une limite de xF(x) quand x tend vers +∞;</li>
+              <li>une valeur particulière facile, souvent F(0).</li>
+            </ol>
+          </article>
+
+          <article class="lesson-panel" id="secondes" data-panel>
+            <h3>Éléments simples de seconde espèce</h3>
+            <p>Si un facteur quadratique a Δ &lt; 0, il ne se factorise pas dans R.</p>
+            <div class="math-line">F(x) = (a + bx)/(x² + bx + c) + reste</div>
+            <p>Attention: le numérateur associé au second degré est toujours de degré 1 maximum.</p>
+            <ol class="clean-list">
+              <li>Calcule d’abord le coefficient du pôle simple s’il existe.</li>
+              <li>Utilise la limite à l’infini pour lier les coefficients.</li>
+              <li>Remplace x par 0 pour finir vite.</li>
+            </ol>
+          </article>
+
+          <aside class="course-preview">
+            <button class="pager" type="button" id="prevPage" aria-label="Page précédente">‹</button>
+            <img id="courseImage" src="assets/course-pages/page-109.png" alt="Page 109 du cours de mathématiques S2" />
+            <button class="pager" type="button" id="nextPage" aria-label="Page suivante">›</button>
+            <p id="pageLabel">Cours page 109</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section band" id="entrainement">
+        <div class="section-heading split">
+          <div>
+            <p class="eyebrow">Entraînement guidé</p>
+            <h2>Exercices ciblés du TD</h2>
+          </div>
+          <button class="secondary-action" type="button" id="resetPractice">Réinitialiser</button>
+        </div>
+        <div class="exercise-grid">
+          <article class="exercise-card" data-progress-item>
+            <span class="tag">Division</span>
+            <h3>Partie entière</h3>
+            <p>Déterminer la partie entière de F(x) = (x³ + 2x + 1)/(x² + 3x + 2).</p>
+            <button class="reveal" type="button" data-answer="answer1">Voir la méthode</button>
+            <div class="answer" id="answer1">
+              <p>Division: x³ + 0x² + 2x + 1 par x² + 3x + 2.</p>
+              <p>Quotient: x - 3. Reste: 9x + 7.</p>
+              <p>Donc F(x) = x - 3 + (9x + 7)/(x² + 3x + 2).</p>
+            </div>
+          </article>
+
+          <article class="exercise-card" data-progress-item>
+            <span class="tag">Division</span>
+            <h3>Quotient + reste</h3>
+            <p>Déterminer la partie entière de G(x) = x³/[(x + 1)(x - 3)].</p>
+            <button class="reveal" type="button" data-answer="answer5">Voir la correction</button>
+            <div class="answer" id="answer5">
+              <p>D'abord: (x + 1)(x - 3) = x² - 2x - 3.</p>
+              <p>Division de x³ par x² - 2x - 3: quotient x + 2, reste 7x + 6.</p>
+              <p>Donc G(x) = x + 2 + (7x + 6)/[(x + 1)(x - 3)].</p>
+            </div>
+          </article>
+
+          <article class="exercise-card" data-progress-item>
+            <span class="tag">Pôles simples</span>
+            <h3>Deux facteurs linéaires</h3>
+            <p>Décomposer F(x) = 1/[(x + 1)(x + 2)].</p>
+            <button class="reveal" type="button" data-answer="answer2">Voir la méthode</button>
+            <div class="answer" id="answer2">
+              <p>Forme: a/(x + 1) + b/(x + 2).</p>
+              <p>a = [(x + 1)F(x)]x=-1 = 1. b = [(x + 2)F(x)]x=-2 = -1.</p>
+              <p>Donc F(x) = 1/(x + 1) - 1/(x + 2).</p>
+            </div>
+          </article>
+
+          <article class="exercise-card" data-progress-item>
+            <span class="tag">Pôles simples</span>
+            <h3>Trois pôles</h3>
+            <p>Décomposer G(x) = 6/[x(x - 1)(x + 2)].</p>
+            <button class="reveal" type="button" data-answer="answer6">Voir la correction</button>
+            <div class="answer" id="answer6">
+              <p>Forme: a/x + b/(x - 1) + c/(x + 2).</p>
+              <p>a = 6/[(-1)(2)] = -3. b = 6/[1(3)] = 2. c = 6/[(-2)(-3)] = 1.</p>
+              <p>Donc G(x) = -3/x + 2/(x - 1) + 1/(x + 2).</p>
+            </div>
+          </article>
+
+          <article class="exercise-card" data-progress-item>
+            <span class="tag">Mixte</span>
+            <h3>Division puis pôles simples</h3>
+            <p>Décomposer H(x) = (x³ + 3x² + 1)/(x² - 1).</p>
+            <button class="reveal" type="button" data-answer="answer7">Voir la correction</button>
+            <div class="answer" id="answer7">
+              <p>Division: quotient x + 3, reste x + 4.</p>
+              <p>x² - 1 = (x - 1)(x + 1), donc (x + 4)/(x² - 1) = a/(x - 1) + b/(x + 1).</p>
+              <p>a = 5/2 et b = -3/2. Donc H(x) = x + 3 + 5/[2(x - 1)] - 3/[2(x + 1)].</p>
+            </div>
+          </article>
+
+          <article class="exercise-card" data-progress-item>
+            <span class="tag">Pôle double</span>
+            <h3>Facteur répété</h3>
+            <p>Décomposer F(x) = (x + 3)/[(x + 1)²(x + 2)].</p>
+            <button class="reveal" type="button" data-answer="answer3">Voir la méthode</button>
+            <div class="answer" id="answer3">
+              <p>Forme: a/(x + 2) + b/(x + 1) + c/(x + 1)².</p>
+              <p>a = 1, puis lim xF(x) = 0 donne a + b = 0, donc b = -1.</p>
+              <p>Avec F(0) = 3/2, on obtient c = 2. Résultat: 1/(x + 2) - 1/(x + 1) + 2/(x + 1)².</p>
+            </div>
+          </article>
+
+          <article class="exercise-card" data-progress-item>
+            <span class="tag">Pôle double</span>
+            <h3>Autre facteur répété</h3>
+            <p>Décomposer G(x) = (2x - 1)/[x²(x - 3)].</p>
+            <button class="reveal" type="button" data-answer="answer8">Voir la correction</button>
+            <div class="answer" id="answer8">
+              <p>Forme: a/(x - 3) + b/x + c/x².</p>
+              <p>a = [(x - 3)G(x)]x=3 = 5/9. La limite de xG(x) donne a + b = 0, donc b = -5/9.</p>
+              <p>Avec x = 1: -1/2 = -5/18 - 5/9 + c, donc c = 1/3.</p>
+              <p>Résultat: G(x) = 5/[9(x - 3)] - 5/(9x) + 1/(3x²).</p>
+            </div>
+          </article>
+
+          <article class="exercise-card" data-progress-item>
+            <span class="tag">2nde espèce</span>
+            <h3>Δ négatif</h3>
+            <p>Pour G(x) = (x + 1)/[(x - 2)(2x² + x + 1)], quelle forme écrire?</p>
+            <button class="reveal" type="button" data-answer="answer4">Voir la méthode</button>
+            <div class="answer" id="answer4">
+              <p>Comme Δ = 1 - 8 = -7 &lt; 0, 2x² + x + 1 reste irréductible dans R.</p>
+              <p>Forme: a/(x - 2) + (bx + c)/(2x² + x + 1).</p>
+              <p>La correction donne: G(x) = (1/11)[3/(x - 2) - (6x + 4)/(2x² + x + 1)].</p>
+            </div>
+          </article>
+
+          <article class="exercise-card" data-progress-item>
+            <span class="tag">2nde espèce</span>
+            <h3>Exemple du cours</h3>
+            <p>Décomposer F(x) = (2x + 3)/[(x² + 2x + 3)(x + 2)].</p>
+            <button class="reveal" type="button" data-answer="answer9">Voir la correction</button>
+            <div class="answer" id="answer9">
+              <p>Δ = 2² - 4×1×3 = -8 &lt; 0, donc forme: (a + bx)/(x² + 2x + 3) + c/(x + 2).</p>
+              <p>c = [(x + 2)F(x)]x=-2 = -1/3. La limite de xF(x) donne le coefficient de x: 1/3.</p>
+              <p>Avec x = 0: F(0) = 1/2, donc le terme constant du numérateur vaut 2.</p>
+              <p>Résultat: F(x) = (x/3 + 2)/(x² + 2x + 3) - 1/[3(x + 2)].</p>
+            </div>
+          </article>
+
+          <article class="exercise-card" data-progress-item>
+            <span class="tag">Piège</span>
+            <h3>Second degré factorisable</h3>
+            <p>Pour x² + 3x + 2, faut-il écrire (ax + b)/(x² + 3x + 2)?</p>
+            <button class="reveal" type="button" data-answer="answer10">Voir la correction</button>
+            <div class="answer" id="answer10">
+              <p>Non. Δ = 9 - 8 = 1 &gt; 0, donc x² + 3x + 2 = (x + 1)(x + 2).</p>
+              <p>On utilise deux pôles simples: a/(x + 1) + b/(x + 2).</p>
+              <p>Le numérateur ax + b est réservé au facteur du second degré irréductible dans R, donc Δ &lt; 0.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="quiz">
+        <div class="section-heading">
+          <p class="eyebrow">Quiz rapide</p>
+          <h2>Vérifie que les réflexes sont là</h2>
+        </div>
+        <div class="quiz-shell">
+          <div class="quiz-top">
+            <span id="questionCounter">Question 1/19</span>
+            <span id="scoreText">Score 0</span>
+          </div>
+          <h3 id="questionText"></h3>
+          <div id="choices" class="choices"></div>
+          <p id="feedback" class="feedback" aria-live="polite"></p>
+          <div class="quiz-actions">
+            <button class="secondary-action" type="button" id="prevQuestion">Précédente</button>
+            <button class="secondary-action" type="button" id="resetQuiz">Recommencer</button>
+            <button class="primary-action" type="button" id="nextQuestion">Suivante</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Source: cours Maths S2 v2 pages 109 à 115 et TD fractions rationnelles.</p>
+      <a href="#accueil">Remonter</a>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
